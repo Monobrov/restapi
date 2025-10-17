@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: restapi
+
+api:
+  prefix: /api/v1
