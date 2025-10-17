@@ -1,5 +1,6 @@
 package ru.tasks.restapi.repo;
 
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 import ru.tasks.restapi.data.Notification;
 
@@ -7,7 +8,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Repository
-public class NotificationRepo {
+@Deprecated
+@Profile("default")
+public class NotificationRepo implements INotificationRepo {
 
     private final List<Notification> notifications = new ArrayList<>();
 

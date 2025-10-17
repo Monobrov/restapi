@@ -2,9 +2,10 @@ package ru.tasks.restapi.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import ru.tasks.restapi.data.Task;
 import ru.tasks.restapi.data.model.TaskDto;
-import ru.tasks.restapi.repo.TaskRepo;
+import ru.tasks.restapi.repo.ITaskRepo;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -16,16 +17,19 @@ import static ru.tasks.restapi.Utils.randomId;
 public class TaskService {
 
     @Autowired
-    private TaskRepo taskRepo;
+    private ITaskRepo taskRepo;
 
+    @Transactional
     public List<Task> findByUserId(String userId) {
         return taskRepo.findByUserId(userId);
     }
 
+    @Transactional
     public List<Task> findByUserIdPending(String userId) {
         return taskRepo.findByUserIdPending(userId);
     }
 
+    @Transactional
     public Task save(TaskDto dto) {
         Task task = new Task();
         task.setId(randomId());
@@ -38,6 +42,7 @@ public class TaskService {
         return taskRepo.save(task);
     }
 
+    @Transactional
     public void delete(UUID taskId) {
         taskRepo.delete(taskId);
     }

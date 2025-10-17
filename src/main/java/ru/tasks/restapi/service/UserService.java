@@ -2,9 +2,10 @@ package ru.tasks.restapi.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import ru.tasks.restapi.data.User;
 import ru.tasks.restapi.data.model.UserDto;
-import ru.tasks.restapi.repo.UserRepo;
+import ru.tasks.restapi.repo.IUserRepo;
 
 import static ru.tasks.restapi.Utils.randomId;
 
@@ -12,8 +13,9 @@ import static ru.tasks.restapi.Utils.randomId;
 public class UserService {
 
     @Autowired
-    private UserRepo userRepo;
+    private IUserRepo userRepo;
 
+    @Transactional
     public User register(UserDto dto) {
         User user = new User();
         user.setId(randomId());
@@ -21,6 +23,7 @@ public class UserService {
         return userRepo.save(user);
     }
 
+    @Transactional
     public User login(String username) {
         return userRepo.findByLogin(username);
     }

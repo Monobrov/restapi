@@ -1,5 +1,6 @@
 package ru.tasks.restapi.repo;
 
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 import ru.tasks.restapi.data.User;
 
@@ -7,7 +8,9 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 @Repository
-public class UserRepo {
+@Deprecated
+@Profile("default")
+public class UserRepo implements IUserRepo {
 
     private final Map<String, User> users = new LinkedHashMap<>();
 

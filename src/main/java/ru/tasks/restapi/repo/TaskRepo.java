@@ -1,5 +1,6 @@
 package ru.tasks.restapi.repo;
 
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 import ru.tasks.restapi.data.Task;
 
@@ -11,7 +12,9 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Repository
-public class TaskRepo {
+@Deprecated
+@Profile("default")
+public class TaskRepo implements ITaskRepo {
 
     private final Map<UUID, Task> tasks = new LinkedHashMap<>();
 
