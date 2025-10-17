@@ -1,0 +1,27 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:h2:tcp://h2:1522/mem:db;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+      SPRING_DATASOURCE_USERNAME: admin
+      SPRING_DATASOURCE_PASSWORD: admin
+    depends_on:
+      - db
+    networks:
+      - net
+  db:
+    image: oscarfonts/h2
+    ports:
+      - "1522:1522"
+      - "81:81"
+    environment:
+      H2_OPTIONS: "-tcp -tcpAllowOthers -ifNotExists"
+    networks:
+      - net
+
+networks:
+  net:
