@@ -1,6 +1,8 @@
 package ru.tasks.restapi.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.tasks.restapi.data.Task;
@@ -20,16 +22,19 @@ public class TaskService {
     private ITaskRepo taskRepo;
 
     @Transactional
+    @Cacheable(value = "tasks", key = "#userId", condition = "#userId != null")
     public List<Task> findByUserId(String userId) {
         return taskRepo.findByUserId(userId);
     }
 
     @Transactional
+    @Cacheable(value = "taskspending", key = "#userId", condition = "#userId != null")
     public List<Task> findByUserIdPending(String userId) {
         return taskRepo.findByUserIdPending(userId);
     }
 
     @Transactional
+    @CacheEvict(value = {"tasks", "taskspending"}, allEntries = true)
     public Task save(TaskDto dto) {
         Task task = new Task();
         task.setId(randomId());
@@ -43,6 +48,7 @@ public class TaskService {
     }
 
     @Transactional
+    @CacheEvict(value = {"tasks", "taskspending"}, allEntries = true)
     public void delete(UUID taskId) {
         taskRepo.delete(taskId);
     }

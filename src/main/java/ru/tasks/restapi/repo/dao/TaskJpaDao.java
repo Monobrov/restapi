@@ -12,7 +12,7 @@ public interface TaskJpaDao extends JpaRepository<Task, UUID> {
 
     List<Task> findByUserId(String userId);
 
-    @Query("select t from Task t where t.userId = ?1 and t.isFinished = false")
+    @Query("select t from Task t where t.userId = ?1 and t.isFinished = false and t.isDeleted = false")
     List<Task> findByUserIdAndPending(String userId);
 
     @Modifying
