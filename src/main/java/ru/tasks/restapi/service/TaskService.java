@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.tasks.restapi.data.Task;
 import ru.tasks.restapi.data.model.TaskDto;
+import ru.tasks.restapi.messaging.TaskEvent;
 import ru.tasks.restapi.repo.ITaskRepo;
 
 import java.time.LocalDateTime;
@@ -33,6 +34,7 @@ public class TaskService {
         return taskRepo.findByUserIdPending(userId);
     }
 
+    @TaskEvent
     @Transactional
     @CacheEvict(value = {"tasks", "taskspending"}, allEntries = true)
     public Task save(TaskDto dto) {
