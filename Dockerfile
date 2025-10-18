@@ -1,12 +1,13 @@
 FROM gradle:8.5-jdk21 AS builder
 
+WORKDIR /home/gradle/project
 COPY . .
-COPY settings.gradle /home/gradle
 
 RUN gradle build
 
 FROM eclipse-temurin:21-jdk-alpine
 
-COPY --from=builder /build/libs/*.jar api.jar
+WORKDIR /app
 
-ENTRYPOINT ["java", "-jar", "api.jar"]
+COPY --from=builder /home/gradle/project/build/libs/*.jar app.jar
+ENTRYPOINT ["java","-jar","/app/app.jar"]
