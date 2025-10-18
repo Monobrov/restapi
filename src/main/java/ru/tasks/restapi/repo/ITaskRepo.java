@@ -14,4 +14,6 @@ public interface ITaskRepo {
     List<Task> findByUserIdPending(String userId);
 
     void delete(UUID taskId);
+
+    List<Task> findInvalidTargets();
 }

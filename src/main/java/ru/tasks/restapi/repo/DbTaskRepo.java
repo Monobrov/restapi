@@ -40,4 +40,10 @@ public class DbTaskRepo implements ITaskRepo {
     public void delete(UUID taskId) {
         dao.setDeleted(taskId);
     }
+
+    @Override
+    @Transactional
+    public List<Task> findInvalidTargets() {
+        return dao.findInvalidTargets();
+    }
 }

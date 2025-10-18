@@ -40,4 +40,9 @@ public class TaskRepo implements ITaskRepo {
     public void delete(UUID taskId) {
         Optional.ofNullable(tasks.get(taskId)).ifPresent(t -> t.setDeleted(true));
     }
+
+    @Override
+    public List<Task> findInvalidTargets() {
+        return List.of();
+    }
 }

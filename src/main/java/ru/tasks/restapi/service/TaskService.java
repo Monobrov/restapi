@@ -3,6 +3,7 @@ package ru.tasks.restapi.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.tasks.restapi.data.Task;
@@ -53,5 +54,18 @@ public class TaskService {
     @CacheEvict(value = {"tasks", "taskspending"}, allEntries = true)
     public void delete(UUID taskId) {
         taskRepo.delete(taskId);
+    }
+
+    @Transactional
+    public List<Task> findInvalidTargets() {
+        return taskRepo.findInvalidTargets();
+    }
+
+    @Async
+    @Transactional
+    public void deleteInvalidTargets(List<Task> tasks) {
+        for (Task task : tasks) {
+            taskRepo.delete(task.getId());
+        }
     }
 }

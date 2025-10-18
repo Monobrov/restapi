@@ -18,4 +18,7 @@ public interface TaskJpaDao extends JpaRepository<Task, UUID> {
     @Modifying
     @Query("update Task t set t.isDeleted = true where t.id = :taskId")
     void setDeleted(UUID taskId);
+
+    @Query("select t from Task t where t.target <= current_timestamp and t.isFinished = false and t.isDeleted = false")
+    List<Task> findInvalidTargets();
 }
